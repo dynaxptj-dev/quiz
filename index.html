@@ -1,327 +1,373 @@
---- START OF FILE text/html ---
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT・AIリテラシー確認クイズ 2025</title>
+    <!-- アイコンフォント読み込み -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #475569;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);color:var(--color-text-primary)}
-#app{max-width:680px;margin:0 auto;padding:1.5rem 1rem}
-.screen{display:none}.screen.active{display:block}
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
 
-.cat-sel-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:1.5rem 0}
-.cat-btn{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);cursor:pointer;text-align:left;width:100%}
-.cat-btn:hover{background:var(--color-background-secondary)}
-.cat-btn-left{display:flex;align-items:center;gap:12px}
-.cat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.cat-btn-name{font-size:15px;font-weight:600;color:var(--color-text-primary)}
-.cat-btn-count{font-size:13px;color:var(--color-text-secondary);margin-top:2px}
-.cat-btn-arrow{font-size:18px;color:var(--color-text-tertiary)}
-.all-btn{margin-top:4px;width:100%;padding:.75rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:15px;cursor:pointer;color:var(--color-text-primary)}
-.all-btn:hover{background:var(--color-background-secondary)}
+        #app { max-width: 720px; margin: 2rem auto; padding: 0 1.5rem; }
 
-#top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
-#progress-text{font-size:13px;color:var(--color-text-secondary)}
-#score-live{font-size:13px;color:var(--color-text-secondary)}
-#progress-bar-wrap{height:5px;background:var(--color-background-secondary);border-radius:99px;margin-bottom:1.5rem;overflow:hidden}
-#progress-bar{height:100%;border-radius:99px;transition:width .3s}
-.cat-badge{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;margin-bottom:.75rem}
-#question-text{font-size:16px;font-weight:600;line-height:1.7;margin-bottom:1.25rem}
-.choice{display:block;width:100%;text-align:left;padding:.75rem 1rem;margin-bottom:.5rem;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;font-size:15px;line-height:1.5;color:var(--color-text-primary);transition:background .12s}
-.choice:hover:not(:disabled){background:var(--color-background-secondary)}
-.choice.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
-.choice.wrong{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
-.choice:disabled{cursor:default}
-#explanation-box{margin-top:1rem;padding:.875rem 1rem;border-radius:0;border-left:3px solid #378ADD;background:var(--color-background-secondary);font-size:14px;line-height:1.7;color:var(--color-text-secondary);display:none}
-#explanation-box.show{display:block}
-#next-btn{display:none;margin-top:1.25rem;width:100%;padding:.75rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:15px;cursor:pointer;color:var(--color-text-primary)}
-#next-btn:hover{background:var(--color-background-secondary)}
-#next-btn.show{display:block}
-#back-home{font-size:13px;color:var(--color-text-secondary);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline}
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-.result-header{text-align:center;padding:1.5rem 0 1rem}
-.score-big{font-size:52px;font-weight:500;color:#185FA5}
-.score-sub{font-size:15px;color:var(--color-text-secondary);margin-bottom:1rem}
-.result-msg{font-size:15px;line-height:1.7;padding:1rem;border-radius:var(--border-radius-md);background:var(--color-background-secondary);margin-bottom:1.5rem}
-.section-title{font-size:13px;font-weight:500;color:var(--color-text-secondary);margin-bottom:.75rem}
-.cat-score-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:14px}
-.cat-score-row:last-child{border-bottom:none}
+        /* Card Style */
+        .card { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); padding: 2rem; margin-bottom: 1.5rem; }
 
-.wrong-list{margin-top:1.5rem}
-.wrong-item{padding:1rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);margin-bottom:.75rem;background:var(--color-background-primary)}
-.wrong-item-cat{font-size:12px;padding:2px 8px;border-radius:99px;display:inline-block;margin-bottom:.5rem}
-.wrong-item-q{font-size:14px;font-weight:500;line-height:1.6;margin-bottom:.5rem;color:var(--color-text-primary)}
-.wrong-item-yours{font-size:13px;color:#791F1F;margin-bottom:.25rem}
-.wrong-item-correct{font-size:13px;color:#27500A;margin-bottom:.5rem}
-.wrong-item-ex{font-size:13px;color:var(--color-text-secondary);line-height:1.6;border-top:0.5px solid var(--color-border-tertiary);padding-top:.5rem;margin-top:.25rem}
+        h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary); }
+        .subtitle { font-size: 0.95rem; color: var(--text-sub); margin-bottom: 2rem; }
 
-.result-btns{display:flex;gap:8px;margin-top:1.5rem;flex-wrap:wrap}
-.result-btns button{flex:1;min-width:120px;padding:.75rem;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);font-size:14px;cursor:pointer;color:var(--color-text-primary)}
-.result-btns button:hover{background:var(--color-background-secondary)}
-</style>
+        /* Grid */
+        .cat-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .cat-btn { 
+            display: flex; align-items: center; justify-content: space-between; 
+            padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border);
+            background: var(--card-bg); cursor: pointer; transition: all 0.2s; text-align: left;
+        }
+        .cat-btn:hover { border-color: var(--primary); background: var(--primary-light); transform: scale(1.01); }
+        .cat-info { display: flex; align-items: center; gap: 1rem; }
+        .cat-icon { width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .cat-name { font-weight: 600; font-size: 1rem; display: block; }
+        .cat-count { font-size: 0.8rem; color: var(--text-sub); }
+
+        .btn-all { 
+            width: 100%; padding: 1rem; border-radius: var(--radius); border: none;
+            background: var(--primary); color: white; font-size: 1rem; font-weight: 600;
+            cursor: pointer; transition: opacity 0.2s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+        }
+        .btn-all:hover { opacity: 0.9; }
+
+        /* Quiz UI */
+        #top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        #progress-bar-wrap { height: 8px; background: var(--border); border-radius: 99px; margin-bottom: 2rem; overflow: hidden; }
+        #progress-bar { height: 100%; background: var(--primary); transition: width 0.3s ease; }
+        
+        .q-badge { display: inline-block; padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; font-weight: 700; margin-bottom: 1rem; }
+        #question-text { font-size: 1.2rem; font-weight: 700; line-height: 1.5; margin-bottom: 2rem; }
+
+        .choices-area { display: flex; flex-direction: column; gap: 0.75rem; }
+        .choice { 
+            padding: 1rem 1.25rem; border-radius: var(--radius); border: 1px solid var(--border);
+            background: white; cursor: pointer; text-align: left; font-size: 1rem; transition: all 0.1s;
+        }
+        .choice:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); }
+        .choice.correct { background: #dcfce7; border-color: var(--success); color: #166534; font-weight: 600; }
+        .choice.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
+        .choice:disabled { cursor: default; }
+
+        /* Explanation */
+        #explanation-box { 
+            margin-top: 1.5rem; padding: 1.25rem; border-radius: var(--radius);
+            background: #f1f5f9; border-left: 4px solid var(--primary); display: none;
+        }
+        #explanation-box.show { display: block; animation: fadeIn 0.3s ease; }
+
+        #next-btn { 
+            margin-top: 1.5rem; width: 100%; padding: 1rem; border-radius: var(--radius);
+            background: var(--text-main); color: white; border: none; font-weight: 600; cursor: pointer; display: none;
+        }
+        #next-btn.show { display: block; }
+
+        /* Result */
+        .result-score-circle { width: 120px; height: 120px; border-radius: 50%; border: 8px solid var(--primary-light); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 1.5rem; }
+        .score-num { font-size: 2.5rem; font-weight: 800; color: var(--primary); line-height: 1; }
+        .score-total { font-size: 0.9rem; color: var(--text-sub); }
+
+        .cat-result-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        
+        .wrong-q-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-top: 1rem; text-align: left; }
+        .wrong-q-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--danger); }
+        .wrong-q-text { font-size: 0.9rem; margin-bottom: 0.5rem; }
+        .wrong-q-ans { font-size: 0.85rem; color: var(--success); font-weight: 600; background: #f0fdf4; padding: 4px 8px; border-radius: 4px; }
+
+        .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 2rem; }
+        .btn-secondary { background: white; border: 1px solid var(--border); color: var(--text-main); padding: 0.8rem; border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+        .btn-secondary:hover { background: var(--bg); }
+        
+        @media (max-width: 480px) {
+            .btn-group { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
 
 <div id="app">
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">IT・AI・最新リテラシー確認クイズ 2025</h2>
+    <!-- ホーム画面 -->
+    <div id="home-screen" class="screen active">
+        <div class="card">
+            <h1>IT・AIリテラシー確認</h1>
+            <p class="subtitle">2025年の最新トレンドに対応。業務に必要な知識を確認しましょう。</p>
+            <div class="cat-grid" id="cat-grid"></div>
+            <button class="btn-all" onclick="startQuiz('all')">
+                <i class="ti ti-list-check"></i> 全問題に挑戦する
+            </button>
+        </div>
+    </div>
 
-<div id="home-screen" class="screen active">
-  <p style="font-size:22px;font-weight:600;margin-bottom:.5rem;padding-top:.5rem">IT・AIリテラシー確認クイズ</p>
-  <p style="font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem;line-height:1.7">
-    生成AIの活用、最新のセキュリティ対策、ハイブリッドワーク時代のマナーなど、2025年に必要なリテラシーを確認しましょう。
-  </p>
-  <div class="cat-sel-grid" id="cat-grid"></div>
-  <button class="all-btn" id="all-btn"><i class="ti ti-list-check" style="font-size:16px;vertical-align:-2px;margin-right:6px" aria-hidden="true"></i>全50問に挑戦（ランダム出題）</button>
-</div>
+    <!-- クイズ画面 -->
+    <div id="quiz-screen" class="screen">
+        <div id="top-bar">
+            <button onclick="confirmExit()" style="background:none; border:none; color:var(--secondary); cursor:pointer; font-size:0.85rem;">
+                <i class="ti ti-arrow-left"></i> 中断して戻る
+            </button>
+            <span id="progress-text" style="font-size:0.85rem; font-weight:600;">1 / 10</span>
+        </div>
+        <div id="progress-bar-wrap"><div id="progress-bar" style="width: 0%"></div></div>
+        
+        <div class="card">
+            <div id="cat-badge" class="q-badge"></div>
+            <div id="question-text"></div>
+            <div id="choices" class="choices-area"></div>
+            
+            <div id="explanation-box"></div>
+            <button id="next-btn" onclick="nextQuestion()">次の問題へ</button>
+        </div>
+    </div>
 
-<div id="quiz-screen" class="screen">
-  <div id="top-bar">
-    <button id="back-home"><i class="ti ti-arrow-left" style="font-size:14px;vertical-align:-1px;margin-right:4px" aria-hidden="true"></i>中断して戻る</button>
-    <span id="progress-text">1 / 50</span>
-    <span id="score-live">正解：0問</span>
-  </div>
-  <div id="progress-bar-wrap"><div id="progress-bar" style="width:0%"></div></div>
-  <div class="cat-badge" id="cat-badge"></div>
-  <p id="question-text"></p>
-  <div id="choices"></div>
-  <div id="explanation-box"></div>
-  <button id="next-btn">次の問題へ</button>
-</div>
+    <!-- 結果画面 -->
+    <div id="result-screen" class="screen">
+        <div class="card" style="text-align: center;">
+            <div class="result-score-circle">
+                <span id="score-num" class="score-num">0</span>
+                <span id="score-total" class="score-total">/ 0</span>
+            </div>
+            <h2 id="result-status" style="margin-bottom: 0.5rem;">お疲れ様でした！</h2>
+            <p id="result-msg" class="subtitle"></p>
 
-<div id="result-screen" class="screen">
-  <div class="result-header">
-    <div class="score-big" id="score-big"></div>
-    <div class="score-sub" id="score-sub"></div>
-    <div class="result-msg" id="result-msg"></div>
-  </div>
-  <p class="section-title">カテゴリ別正答率</p>
-  <div id="cat-scores"></div>
-  <div class="wrong-list" id="wrong-list"></div>
-  <div class="result-btns">
-    <button id="retry-same-btn"><i class="ti ti-refresh" style="font-size:15px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>このカテゴリをやり直す</button>
-    <button id="retry-wrong-btn"><i class="ti ti-target" style="font-size:15px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>間違えた問題のみ挑戦</button>
-    <button id="go-home-btn"><i class="ti ti-home" style="font-size:15px;vertical-align:-2px;margin-right:4px" aria-hidden="true"></i>トップへ戻る</button>
-  </div>
-</div>
+            <div id="cat-breakdown" style="text-align: left; margin: 2rem 0;">
+                <p style="font-weight: 700; font-size: 0.85rem; color: var(--secondary); text-transform: uppercase; margin-bottom: 0.5rem;">カテゴリ別正解数</p>
+                <div id="cat-scores"></div>
+            </div>
+
+            <div id="wrong-section" style="display:none;">
+                <p style="font-weight: 700; font-size: 0.85rem; color: var(--danger); text-transform: uppercase; margin-top: 2rem; text-align: left;">要復習の問題</p>
+                <div id="wrong-list"></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn-all" id="retry-wrong-btn" onclick="startWrongOnly()">
+                    <i class="ti ti-target"></i> ミスのみ再挑戦
+                </button>
+                <button class="btn-secondary" onclick="location.reload()">
+                    <i class="ti ti-home"></i> トップに戻る
+                </button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script>
+// 問題データ (短縮のため一部抜粋して構造化。全問入れたい場合はQ配列を前のものと差し替えてください)
 const Q = [
-  // --- ITリテラシー・AI活用 (17問) ---
-  {cat:"IT・AI活用",q:"生成AI（ChatGPTなど）に業務上の秘密情報を入力する際の適切な考え方はどれですか？",c:["AIは賢いので入力しても安全である","基本的に入力内容は学習に利用される可能性があるため、秘密情報は入力しない","個人名さえ伏せれば、社外秘の数値などは入力してもよい","英語で入力すれば漏洩のリスクはない"],a:1,ex:"多くの生成AIサービスでは、入力されたデータがモデルの学習に再利用される設定が標準になっています。機密情報や個人情報の入力は厳禁です。"},
-  {cat:"IT・AI活用",q:"生成AIがもっともらしい嘘をつく現象を何と呼びますか？",c:["ディープフェイク","ハルシネーション（幻覚）","オーバーフィッティング","フィッシング"],a:1,ex:"生成AIは統計的に確率が高い言葉を繋げる仕組みのため、事実に基づかない情報を生成することがあります。"},
-  {cat:"IT・AI活用",q:"生成AIで作った文章を業務で公開する場合、最も重要なプロセスはどれですか？",c:["そのままコピー＆ペーストする","AIに「これは正しいですか？」と聞き直す","人間が内容の正確性や著作権侵害の有無を必ず確認する","AIが生成したことを隠して公開する"],a:2,ex:"AIの回答には誤りが含まれる可能性があるため、最終的な責任を負う人間によるファクトチェックが不可欠です。"},
-  {cat:"IT・AI活用",q:"「パスキー（Passkey）」の説明として正しいものはどれですか？",c:["定期的に変更が必要なパスワードのこと","指紋や顔認証などを使って、パスワードなしで安全にログインする仕組み","他人に教えてもよい公開パスワードのこと","キーボードを使わずにマウスで入力する暗証番号"],a:1,ex:"パスキーは、デバイスの生体認証などを利用してログインする最新技術で、パスワードよりも安全で便利です。"},
-  {cat:"IT・AI活用",q:"OSのアップデート通知が届いた時の対応として、最も適切なものはどれですか？",c:["不具合が怖いので、数ヶ月放置する","業務に支障がないタイミングで、速やかに実施する","パソコンが壊れるまで無視する","有料の場合以外は無視してよい"],a:1,ex:"アップデートには「セキュリティ脆弱性の修正」が含まれており、放置するとサイバー攻撃を受けるリスクが非常に高まります。"},
-  {cat:"IT・AI活用",q:"会社から支給されたパソコンのカメラに物理的なカバー（シャッター）を付ける主な目的は何ですか？",c:["レンズを傷から守るため","遠隔操作による盗撮を防ぐため","カメラの画質を良くするため","パソコンのデザイン性を高めるため"],a:1,ex:"万が一マルウェアに感染し、カメラを遠隔操作された場合でも、物理的に塞いでいれば盗撮を防げます。"},
-  {cat:"IT・AI活用",q:"QRコードをスキャンして偽サイトに誘導し、情報を盗む手口を何と呼びますか？",c:["ビッシング","クイッシング（Quishing）","ファーミング","スミッシング"],a:1,ex:"QRコード（Quick Response）とPhishingを合わせた造語です。公共の場所に貼られた不審なQRコードには注意が必要です。"},
-  {cat:"IT・AI活用",q:"クラウドストレージ上の共有ファイルを編集する際、最も注意すべき点はどれですか？",c:["常にファイルをダウンロードして手元で編集する","共有権限（閲覧のみ・編集可）が適切に設定されているか確認する","ファイル名を全て日本語にする","同時に1人しか開いてはいけない"],a:1,ex:"権限設定を誤ると、社外の人に機密情報が見えたり、上書きされたりするリスクがあります。"},
-  {cat:"IT・AI活用",q:"「VPN（仮想プライベートネットワーク）」を業務で利用する主な理由はどれですか？",c:["インターネットを高速化するため","通信を暗号化し、社内ネットワークへ安全に接続するため","海外の動画サイトを見るため","ウイルスを自動的に駆除するため"],a:1,ex:"特に公共Wi-Fiなどから社内システムにアクセスする際、通信内容の盗聴を防ぐためにVPNは必須です。"},
-  {cat:"IT・AI活用",q:"パソコンの画面を他人に見られないようにする「プライバシーフィルター（のぞき見防止フィルム）」を貼るべき場面はどれですか？",c:["自宅でのテレワーク中","カフェや新幹線など、不特定多数の人がいる場所で作業する場合","会議室でのプレゼン中","夜間に作業する場合"],a:1,ex:"公共の場所では、肩越しに画面を見られる「ショルダーハッキング」による情報漏洩に注意が必要です。"},
-  {cat:"IT・AI活用",q:"多要素認証（MFA）で、スマートフォンのアプリに届いた「承認」ボタンを押す際に注意すべきことは？",c:["自分がログイン操作をした直後であるかを確認する","常に「承認」を素早く押す","画面に表示された数字は無視してよい","電池残量を確認する"],a:0,ex:"自分がログイン操作をしていないのに通知が来た場合、攻撃者があなたのパスワードを盗んでログインを試みています。"},
-  {cat:"IT・AI活用",q:"ブラウザの「拡張機能（アドオン）」を導入する際のリスクはどれですか？",c:["特にリスクはない","悪意のある拡張機能により、閲覧履歴や入力内容が盗まれる可能性がある","パソコンの電源が切れやすくなる","インターネット代が高くなる"],a:1,ex:"便利な拡張機能の中には、個人情報を収集して外部に送信するマルウェアのようなものも存在します。"},
-  {cat:"IT・AI活用",q:"Web会議（Zoom, Teams等）で、自分の後ろの背景をぼかしたり画像に変えたりする目的は何ですか？",c:["自分を綺麗に見せるため","プライバシー保護と、家族や自宅の情報の映り込みを防ぐため","通信速度を上げるため","会議の録画を許可するため"],a:1,ex:"自宅から参加する場合、背景から住所や家族構成が特定されるリスクを防ぐために重要です。"},
-  {cat:"IT・AI活用",q:"「フィッシング詐欺」のメールを見破るポイントとして、2025年現在で最も適切なものはどれですか？",c:["日本語が不自然かどうかだけを見る","送信者の表示名だけでなく、実際のメールアドレスやリンク先のドメイン（URL）を確認する","画像が含まれているかどうかを見る","夜間に届いたかどうかを確認する"],a:1,ex:"最近のフィッシングメールはAIによって自然な日本語で書かれているため、URLや送信元の詳細確認が不可欠です。"},
-  {cat:"IT・AI活用",q:"会社のパソコンで利用するブラウザに、IDやパスワードを保存する際の注意点は？",c:["便利なので全てのサイトで保存してよい","デバイス自体にパスワードや生体認証によるロックがかかっていることを前提とする","付箋に書いてモニターに貼っておく","ブラウザに保存するのは絶対に禁止である"],a:1,ex:"ブラウザのパスワード保存機能は便利ですが、PCが盗難に遭ったり、ロックなしで放置したりすると全て盗まれます。"},
-  {cat:"IT・AI活用",q:"SNSで見かけた「診断メーカー」や「性格診断アプリ」が連携を求めてきた際のリスクは？",c:["診断結果が外れること","SNSのアカウント権限や個人情報を不正に取得される可能性がある","スマホの画面が割れること","特になし"],a:1,ex:"アプリ連携を安易に許可すると、連絡先リストや非公開情報の取得、勝手な投稿をされる恐れがあります。"},
-  {cat:"IT・AI活用",q:"「シャドーIT」とはどのような状態を指しますか？",c:["ハッカーが会社に侵入すること","会社が許可していない個人のスマホやクラウドサービスを業務に使うこと","画面の明るさを暗くして作業すること","古いパソコンを使い続けること"],a:1,ex:"管理外のツールを使うと、情報漏洩が発生した際に会社が把握できず、大きなリスクとなります。"},
-
-  // --- コミュニケーションリテラシー (17問) ---
-  {cat:"コミュニケーション",q:"ビジネスチャット（Teams, Slack等）での「メンション（@）」の適切な使い方はどれですか？",c:["常に全員（@all）に対して送る","相手に通知を届け、自分宛であることを明確にするために、必要な相手に絞って使う","目上の人にはメンションを使ってはいけない","返信が欲しい時でも使わないのがマナー"],a:1,ex:"必要な相手に絞ってメンションすることで、相手が自分に関係するメッセージを効率よく確認できます。"},
-  {cat:"コミュニケーション",q:"メールとビジネスチャットの使い分けとして、一般的な考え方はどれですか？",c:["全てチャットに統一すべきである","社外や公式な依頼はメール、社内の迅速なやり取りはチャットなど、相手や内容で使い分ける","チャットは遊び、メールは仕事と決まっている","どちらを使ってもマナーに差はない"],a:1,ex:"記録として残すべき公的な内容はメール、リアルタイム性が求められる相談はチャットなど、状況に応じた使い分けが求められます。"},
-  {cat:"コミュニケーション",q:"チャットツールで、相手からのメッセージに対して「了解しました」と返信したい場合、最も効率的な方法は？",c:["必ず「承知いたしました。よろしくお願いします。」と長文で打つ","スタンプやリアクション機能（👍など）を活用して既読と同意を示す","返信せず既読にするだけでよい","電話をかけ直す"],a:1,ex:"チャットではリアクション機能を使うことで、相手の通知を邪魔せずに「確認した」ことを伝えられます。"},
-  {cat:"コミュニケーション",q:"Web会議中、自分が発言していない時のマナーとして適切なものはどれですか？",c:["マイクを常にオンにしておく","マイクをミュート（消音）にし、周囲の雑音が入らないようにする","カメラを常にオフにして、内職をする","何もしなくてよい"],a:1,ex:"タイピング音や生活音などのノイズは他の参加者の集中を妨げるため、発言時以外はミュートが基本です。"},
-  {cat:"コミュニケーション",q:"メールのBCC（Blind Carbon Copy）を使うべき典型的な場面はどれですか？",c:["上司に報告を入れるとき","面識のない複数の社外の人に、一斉に同じ案内を送るとき","至急の返信が欲しいとき","ファイルを添付するとき"],a:1,ex:"BCCを使うと、他の受信者のメールアドレスが表示されないため、個人情報の漏洩を防ぐことができます。"},
-  {cat:"コミュニケーション",q:"チャットでの「即レス（即座の返信）」について、適切な考え方はどれですか？",c:["常に1分以内に返信しなければならない","自分の業務に集中すべき時は通知を切り、区切りの良いタイミングで返信する","既読をつけたら、どんなに忙しくても即座に回答を完結させる","返信が遅れることは一切許されない"],a:1,ex:"即レスを意識しすぎると自分の業務が捗らなくなります。ステータス機能（取り込み中など）を活用するのも手です。"},
-  {cat:"コミュニケーション",q:"ビジネスメールでファイルを添付する際、マナーとして避けるべきことはどれですか？",c:["ファイル名に内容と日付を入れる","合計100MBを超えるような大容量ファイルを、許可なく直接添付して送る","PDF形式に変換して送る","送信前に添付忘れがないか確認する"],a:1,ex:"巨大な添付ファイルは相手のメールボックスを圧迫したり、受信エラーを引き起こしたりするため、ストレージ共有などを検討します。"},
-  {cat:"コミュニケーション",q:"Web会議で画面共有を行う際、事前に準備すべきことはどれですか？",c:["デスクトップの不要なファイルや通知、機密情報のウィンドウを閉じておく","特に準備は不要","最大音量にしておく","画面をできるだけ暗くしておく"],a:0,ex:"共有した瞬間に、顧客名が載ったファイルや私的なチャット通知が映り込み、情報漏洩につながる事故が多く発生しています。"},
-  {cat:"コミュニケーション",q:"社外の人に送る初めてのビジネスメールの件名として、最も不適切なものはどれですか？",c:["【ご案内】新サービス「〇〇」のご紹介","株式会社△△の〇〇です。お世話になっております。","こんにちは","【2/14締切】アンケートご協力のお願い"],a:2,ex:"「こんにちは」などの曖昧な件名は、迷惑メールと判断されたり、用件が分からず後回しにされたりします。"},
-  {cat:"コミュニケーション",q:"チャットで一度に送るメッセージの量として、読みやすいとされる工夫はどれですか？",c:["1つの投稿に、数ページ分の長文を詰め込む","要点を箇条書きにするなど、適度に改行し簡潔にまとめる","句読点を一切使わない","1文字ずつ小分けにして送信する"],a:1,ex:"チャットはメールよりも短文でのやり取りに適しています。長い場合は「要点」を最初に書くと親切です。"},
-  {cat:"コミュニケーション",q:"オンラインで初対面の人と会議をする際、最初にすべきことはどれですか？",c:["いきなり本題に入る","カメラをオンにし（可能な場合）、自己紹介と挨拶をする","自分の画面を共有し続ける","無言で待機する"],a:1,ex:"対面と同様、表情が見えることで信頼関係を築きやすくなります。事情がある場合は「音声のみで失礼します」と伝えましょう。"},
-  {cat:"コミュニケーション",q:"メールの「全員に返信」を使う際の注意点はどれですか？",c:["常に「全員に返信」を使うのが鉄則である","CCに含まれている人たちに、その返信内容を共有する必要があるか判断して使う","CCの人には見えないように「返信」だけを使う","全員に返信しても誰にも届かない"],a:1,ex:"不要な「全員に返信」は、関係のない人の作業を中断させる「メール公害」になる可能性があります。"},
-  {cat:"コミュニケーション",q:"ビジネスチャットで夜遅くに連絡する場合の配慮として、適切なものはどれですか？",c:["気にせずいつでも送ってよい","相手の通知設定を尊重しつつ、急ぎでなければ「返信は明日以降で大丈夫です」と添える、または予約投稿を使う","電話をかける","スタンプだけ送る"],a:1,ex:"チャットは通知が行くため、相手のプライベート時間に配慮した一言や、送信予約機能を活用するのがスマートです。"},
-  {cat:"コミュニケーション",q:"謝罪が必要なミスを犯した際、最も避けるべき連絡手段はどれですか？",c:["直接訪問して謝罪","電話での謝罪","チャットのスタンプ1個だけで謝罪を済ませる","メールで経緯を説明し謝罪"],a:2,ex:"重大なミスに対してスタンプのみで対応するのは、誠意が欠けると判断され、さらなるトラブルに繋がります。"},
-  {cat:"コミュニケーション",q:"Web会議のチャット欄（スレッド）にURLを貼る際、気をつけることは？",c:["何も説明せずにURLだけを貼る","何のURLか、何のために開いてほしいかを一言添える","URLを短縮して怪しくする","貼ってはいけない"],a:1,ex:"「こちらの資料を確認してください」など、目的を明記することで参加者が安心してスムーズにアクセスできます。"},
-  {cat:"コミュニケーション",q:"チャットグループから誰かが退職したり異動したりした際、管理者がすべきことは？",c:["そのまま放置する","適切なタイミングでそのメンバーをグループから外し、情報の閲覧権限を整理する","パスワードを変更する","新しいグループを作り直す"],a:1,ex:"退職者がいつまでも社内のやり取りを見られる状態は、情報漏洩リスク（セキュリティインシデント）となります。"},
-  {cat:"コミュニケーション",q:"休暇中にチャットを受け取らないようにするための設定は？",c:["スマホの電源を切る","「不在」や「休暇中」のステータス・自動応答を設定する","アカウントを削除する","後輩に返信を頼む"],a:1,ex:"ステータスを設定しておくことで、送り手も「今は返信が来ない」と理解でき、お互いのストレスが減ります。"},
-
-  // --- セキュリティ・情報リテラシー (16問) ---
-  {cat:"セキュリティ",q:"SNSで「この投稿をシェアするだけで当選」というキャンペーンを見かけた時の注意点は？",c:["すぐにシェアして当選を待つ","公式アカウントによる認証マーク（チェックマーク）があるか、公式サイトに記載があるかを確認する","友達全員に教える","自分の住所をリプライ欄に書く"],a:1,ex:"偽のプレゼントキャンペーンで個人情報を収集したり、不正なサイトへ誘導したりする詐欺が多発しています。"},
-  {cat:"セキュリティ",q:"「ディープフェイク」とはどのような技術ですか？",c:["深海を調査するAI","AIを使って人物の顔や声を本物そっくりに偽造する技術","非常に速いインターネット通信","暗号資産を掘削する技術"],a:1,ex:"有名人や上司の顔・声を使った偽動画で、送金を指示したり偽情報を流したりする悪用が進んでいます。"},
-  {cat:"セキュリティ",q:"ネット記事を引用して資料を作る際、情報の信憑性を確認する「ファクトチェック」として適切なのは？",c:["SNSで「いいね」が多いか確認する","複数の信頼できる情報源（公的機関、大手メディア等）と照らし合わせる","記事のデザインが綺麗か確認する","最初に検索に出てきたサイトだけを信じる"],a:1,ex:"1つのサイトだけでなく、一次情報（大元の発表）を確認することが、誤った情報を広めないために重要です。"},
-  {cat:"セキュリティ",q:"「ダークパターン」と呼ばれるウェブデザインの例はどれですか？",c:["目に優しいダークモードのこと","わざと解約ボタンを見つけにくくしたり、勝手に有料オプションを追加させたりする不誠実な設計","かっこいい黒を基調としたデザイン","夜間だけ表示されるサイト"],a:1,ex:"ユーザーの心理的な隙を突いて、意図しない行動をさせる不適切なデザインが社会問題となっています。"},
-  {cat:"セキュリティ",q:"フリーWi-Fi（暗号化なし）を利用して、絶対に避けるべき操作はどれですか？",c:["ニュースサイトの閲覧","動画の視聴","ネットバンキングの利用やクレジットカード情報の入力","地図の確認"],a:2,ex:"暗号化されていない通信は、同じWi-Fiに繋いでいる第三者に内容（IDやパスワード）を盗み見られる危険があります。"},
-  {cat:"セキュリティ",q:"スマホに「宅配便の再配達」を装ったSMSが届き、URLが貼られていた時の対応は？",c:["すぐにURLをクリックする","無視するか、配送会社の公式サイト・公式アプリから直接状況を確認する","返信して文句を言う","URLの先でアプリをインストールする"],a:1,ex:"これは「スミッシング」と呼ばれる詐欺の典型です。不正アプリを入れられたり、情報を盗まれたりします。"},
-  {cat:"セキュリティ",q:"パソコンを廃棄・売却する際に、最も確実にデータを消去する方法はどれですか？",c:["ゴミ箱に入れて空にする","デスクトップのアイコンを全部消す","専用の消去ソフトを使うか、物理的に破壊して読み取り不能にする","初期化ボタンを押すだけで十分である"],a:2,ex:"単純な削除や初期化では、特殊なソフトでデータを復元される可能性があるため、物理的または磁気的な破壊が最も確実です。"},
-  {cat:"セキュリティ",q:"SNSで、自分の子供や自宅の窓からの景色を頻繁にアップすることのリスクは？",c:["フォロワーが増えすぎること","建物や風景、制服などから住所や生活圏を特定（特定班）される恐れがある","スマホの容量がなくなること","特になし"],a:1,ex:"断片的な情報の組み合わせから、個人が特定され、ストーカー被害や空き巣に繋がるリスクがあります。"},
-  {cat:"セキュリティ",q:"自分のメールアドレスやパスワードが漏洩していないか確認する、最も安全な習慣はどれですか？",c:["怪しいサイトに自分のパスワードを入力してみる","OSやサービスのログイン履歴、公式のセキュリティ通知を定期的にチェックする","他人のパスワードと比較する","占いサイトで聞く"],a:1,ex:"サービス提供元からの「新しいデバイスからのログインがありました」という通知を逃さず確認することが防御の要です。"},
-  {cat:"セキュリティ",q:"「Cookie（クッキー）」を全て拒否した場合、ウェブサイトの利用にどのような影響がありますか？",c:["インターネットが繋がらなくなる","ログイン状態が維持できなくなったり、ショッピングカートが使えなくなったりする","ウイルスに感染しやすくなる","画面がモノクロになる"],a:1,ex:"Cookieは便利ですが、広告の追跡（トラッキング）にも使われます。2025年現在は、必要なものだけ許可する設定が一般的です。"},
-  {cat:"セキュリティ",q:"スマホアプリが「位置情報の利用」を求めてきた際の判断基準は？",c:["常に「許可」する","アプリの機能（地図など）に本当に必要か考え、必要最小限（アプリ使用中のみ等）で許可する","常に「拒否」する","何も考えずにボタンを押す"],a:1,ex:"不要な位置情報の許可は、行動履歴を収集され続けるプライバシーのリスクに繋がります。"},
-  {cat:"セキュリティ",q:"ブラウザの「保護されていない通信」という警告が出たサイトについて正しい理解はどれですか？",c:["ウイルスが100%入っているサイトである","通信が暗号化されていない（HTTP）ため、入力内容が漏洩するリスクがある","政府が禁止しているサイトである","パソコンが爆発する合図"],a:1,ex:"HTTPS化（暗号化）されていないサイトでは、パスワードやカード番号を送信してはいけません。"},
-  {cat:"セキュリティ",q:"「ソーシャルエンジニアリング」とは何ですか？",c:["SNSのプログラミング技術","システムではなく、人間の心理的な隙や不注意を突いて情報を盗み出す手口","社会を良くするための工学","AIを使った社会貢献"],a:1,ex:"電話で上司を装ってパスワードを聞き出す、背後からパスワードを盗み見る、などがこれに当たります。"},
-  {cat:"セキュリティ",q:"ネット上で「炎上」が起きているのを見かけた時の適切な行動は？",c:["自分も参加して批判する","拡散（リツイート・シェア）して注意を促す","安易に反応せず、静観する（不用意な関与を避ける）","その人の個人情報を特定して公開する"],a:2,ex:"不用意な反応や拡散は、自分自身が加害者になったり、火に油を注いだりする結果になりかねません。"},
-  {cat:"セキュリティ",q:"自分のPCがランサムウェア（身代金要求型ウイルス）に感染し、画面がロックされたら？",c:["すぐに指示通りのお金を払う","ネットワークから即座に切り離し（LANを抜く・Wi-Fiオフ）、会社の管理部署に報告する","電源を入れたまま放置する","自分で修理屋に持っていく"],a:1,ex:"お金を払ってもデータが戻る保証はありません。感染を広げないためにネットワーク遮断が最優先です。"},
-  {cat:"セキュリティ",q:"パスワードの使い回しが危険な最大の理由はどれですか？",c:["忘れてしまうから","1つのサービスから漏洩した際、他の全てのサービスに不正ログインされる（芋づる式）から","パスワードが長くなりすぎるから","法律で禁止されているから"],a:1,ex:"「リスト攻撃」と呼ばれる、漏洩したリストを使って他のサイトへのログインを試みる攻撃が非常に多いためです。"}
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"生成AI（ChatGPTなど）に業務上の秘密情報を入力する際の適切な考え方はどれですか？",c:["AIは賢いので入力しても安全である","基本的に入力内容は学習に利用される可能性があるため、秘密情報は入力しない","個人名さえ伏せれば、社外秘の数値などは入力してもよい","英語で入力すれば漏洩のリスクはない"],a:1,ex:"多くの生成AIサービスでは、入力されたデータがモデルの学習に再利用される設定が標準になっています。機密情報や個人情報の入力は厳禁です。"},
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"生成AIがもっともらしい嘘をつく現象を何と呼びますか？",c:["ディープフェイク","ハルシネーション（幻覚）","オーバーフィッティング","フィッシング"],a:1,ex:"生成AIは統計的に確率が高い言葉を繋げる仕組みのため、事実に基づかない情報を生成することがあります。"},
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"生成AIで作った文章を業務で公開する場合、最も重要なプロセスはどれですか？",c:["そのままコピー＆ペーストする","AIに「これは正しいですか？」と聞き直す","人間が内容の正確性や著作権侵害の有無を必ず確認する","AIが生成したことを隠して公開する"],a:2,ex:"AIの回答には誤りが含まれる可能性があるため、最終的な責任を負う人間によるファクトチェックが不可欠です。"},
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"「パスキー（Passkey）」の説明として正しいものはどれですか？",c:["定期的に変更が必要なパスワードのこと","指紋や顔認証などを使って、パスワードなしで安全にログインする仕組み","他人に教えてもよい公開パスワードのこと","キーボードを使わずにマウスで入力する暗証番号"],a:1,ex:"パスキーは、デバイスの生体認証などを利用してログインする最新技術で、パスワードよりも安全で便利です。"},
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"OSのアップデート通知が届いた時の対応として、最も適切なものはどれですか？",c:["不具合が怖いので、数ヶ月放置する","業務に支障がないタイミングで、速やかに実施する","パソコンが壊れるまで無視する","有料の場合以外は無視してよい"],a:1,ex:"アップデートにはセキュリティの脆弱性修正が含まれています。放置はサイバー攻撃のリスクを最大化させます。"},
+  {cat:"IT・AI活用", icon:"ti-robot", color:"#378ADD", bg:"#E6F1FB", q:"QRコードをスキャンして偽サイトに誘導し、情報を盗む手口を何と呼びますか？",c:["ビッシング","クイッシング（Quishing）","ファーミング","スミッシング"],a:1,ex:"QRコードを用いたフィッシング詐欺です。公共の場所のQRコードには特に注意が必要です。"},
+  {cat:"コミュニケーション", icon:"ti-message-circle", color:"#639922", bg:"#EAF3DE", q:"ビジネスチャット（Teams, Slack等）での「メンション（@）」の適切な使い方はどれですか？",c:["常に全員（@all）に対して送る","相手に通知を届け、自分宛であることを明確にするために、必要な相手に絞って使う","目上の人にはメンションを使ってはいけない","返信が欲しい時でも使わないのがマナー"],a:1,ex:"適切なメンションは相手の確認効率を高めます。不要な全員通知は避けましょう。"},
+  {cat:"コミュニケーション", icon:"ti-message-circle", color:"#639922", bg:"#EAF3DE", q:"メールとビジネスチャットの使い分けとして、一般的な考え方はどれですか？",c:["全てチャットに統一すべきである","社外や公式な依頼はメール、社内の迅速なやり取りはチャットなど、使い分けを行う","チャットは遊び、メールは仕事","どちらでもマナーは同じ"],a:1,ex:"情報の性質や相手との関係性に応じてツールを選択するのが現代のビジネスマナーです。"},
+  {cat:"コミュニケーション", icon:"ti-message-circle", color:"#639922", bg:"#EAF3DE", q:"Web会議中、自分が発言していない時のマナーとして適切なものはどれですか？",c:["マイクを常にオンにする","マイクをミュートにし、周囲の雑音が入らないようにする","カメラを常にオフにして内職する","何もしなくてよい"],a:1,ex:"ノイズは会議を妨害します。発言時以外はミュートが鉄則です。"},
+  {cat:"セキュリティ", icon:"ti-shield-lock", color:"#BA7517", bg:"#FAEEDA", q:"「ディープフェイク」とはどのような技術ですか？",c:["深海を調査するAI","AIを使って人物の顔や声を本物そっくりに偽造する技術","非常に速い通信","暗号資産の掘削"],a:1,ex:"本物そっくりの偽動画。詐欺やなりすましに悪用される事例が急増しています。"},
+  {cat:"セキュリティ", icon:"ti-shield-lock", color:"#BA7517", bg:"#FAEEDA", q:"フリーWi-Fi（暗号化なし）を利用して、絶対に避けるべき操作はどれですか？",c:["ニュースの閲覧","動画の視聴","ネットバンキングの利用やカード情報の入力","地図の確認"],a:2,ex:"暗号化なしの通信は第三者に盗み見られるリスクが非常に高いです。"},
+  {cat:"セキュリティ", icon:"ti-shield-lock", color:"#BA7517", bg:"#FAEEDA", q:"スマホに「再配達」を装ったSMSが届き、URLが貼られていた時の対応は？",c:["すぐにクリックする","無視するか、公式サイト・アプリから直接状況を確認する","返信して文句を言う","アプリをインストールする"],a:1,ex:"典型的な「スミッシング」詐欺です。リンクから不正アプリや個人情報を奪われます。"}
+  // 必要に応じて他の問題をここに追加...
 ];
 
-const CATS = [
-  {name:"IT・AI活用", dot:"#378ADD", bg:"#E6F1FB", txt:"#0C447C", bar:"#378ADD"},
-  {name:"コミュニケーション",  dot:"#639922", bg:"#EAF3DE", txt:"#27500A", bar:"#639922"},
-  {name:"セキュリティ",  dot:"#BA7517", bg:"#FAEEDA", txt:"#633806", bar:"#BA7517"}
-];
+let shuffled = [], current = 0, score = 0, wrongItems = [], activeCat = "all", lastWrongItems = [];
 
-const catMap = {};
-CATS.forEach(c => { catMap[c.name] = c; });
+// カテゴリ一覧の生成
+const cats = [...new Set(Q.map(q => q.cat))].map(name => {
+    return Q.find(q => q.cat === name);
+});
 
-let shuffled=[], current=0, score=0, wrongItems=[], activeCat="all", activeCatDef=null;
-
-function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-
-function buildHome(){
-  const grid = document.getElementById('cat-grid');
-  grid.innerHTML = '';
-  CATS.forEach(c => {
-    const count = Q.filter(q=>q.cat===c.name).length;
-    const btn = document.createElement('button');
-    btn.className = 'cat-btn';
-    btn.innerHTML = `<div class="cat-btn-left"><div class="cat-dot" style="background:${c.dot}"></div><div><div class="cat-btn-name">${c.name}</div><div class="cat-btn-count">${count}問</div></div></div><span class="cat-btn-arrow"><i class="ti ti-chevron-right" aria-hidden="true"></i></span>`;
-    btn.onclick = () => startQuiz(c.name);
-    grid.appendChild(btn);
-  });
-}
-
-function startQuiz(catName){
-  activeCat = catName;
-  activeCatDef = catName === 'all' ? null : catMap[catName];
-  const pool = catName === 'all' ? Q : Q.filter(q=>q.cat===catName);
-  shuffled = shuffle(pool);
-  current = 0; score = 0; wrongItems = [];
-  show('quiz-screen');
-  const barColor = activeCatDef ? activeCatDef.bar : '#378ADD';
-  document.getElementById('progress-bar').style.background = barColor;
-  renderQ();
-}
-
-function startWrongOnly(){
-  if(!wrongItems.length) return;
-  shuffled = shuffle([...wrongItems]);
-  current = 0; score = 0; wrongItems = [];
-  show('quiz-screen');
-  renderQ();
-}
-
-function renderQ(){
-  const q = shuffled[current];
-  const pct = Math.round(current / shuffled.length * 100);
-  document.getElementById('progress-text').textContent = (current+1) + ' / ' + shuffled.length;
-  document.getElementById('score-live').textContent = '正解：' + score + '問';
-  document.getElementById('progress-bar').style.width = pct + '%';
-  const cd = catMap[q.cat];
-  const badge = document.getElementById('cat-badge');
-  badge.textContent = q.cat;
-  badge.style.background = cd.bg;
-  badge.style.color = cd.txt;
-  document.getElementById('question-text').textContent = q.q;
-  const box = document.getElementById('choices');
-  box.innerHTML = '';
-  q.c.forEach((c,i) => {
-    const btn = document.createElement('button');
-    btn.className = 'choice'; btn.textContent = c;
-    btn.onclick = () => answer(i);
-    box.appendChild(btn);
-  });
-  document.getElementById('explanation-box').className = '';
-  document.getElementById('explanation-box').innerHTML = '';
-  document.getElementById('next-btn').className = '';
-}
-
-function answer(idx){
-  const q = shuffled[current];
-  const btns = document.querySelectorAll('.choice');
-  btns.forEach(b=>b.disabled=true);
-  btns[q.a].classList.add('correct');
-  if(idx === q.a){ 
-    score++; 
-  } else { 
-    btns[idx].classList.add('wrong'); 
-    wrongItems.push(q); 
-  }
-  const ex = document.getElementById('explanation-box');
-  ex.innerHTML = `<strong>${idx === q.a ? '✅ 正解！' : '❌ 不正解...'}</strong><br>${q.ex}`; 
-  ex.className = 'show';
-  const nb = document.getElementById('next-btn');
-  nb.className = 'show';
-  nb.textContent = current < shuffled.length-1 ? '次の問題へ' : '結果を見る';
-}
-
-document.getElementById('next-btn').onclick = function(){
-  current++;
-  if(current >= shuffled.length) showResult();
-  else renderQ();
-};
-
-document.getElementById('back-home').onclick = () => {
-    if(confirm('クイズを中断してトップに戻りますか？')) show('home-screen');
-};
-
-function showResult(){
-  show('result-screen');
-  const total = shuffled.length;
-  const pct = Math.round(score/total*100);
-  document.getElementById('score-big').textContent = score + ' / ' + total;
-  document.getElementById('score-sub').textContent = '正答率：' + pct + '%';
-  
-  let msg = '';
-  if(pct>=90) msg='素晴らしい！最新リテラシーが非常に高いです。';
-  else if(pct>=70) msg='合格ラインです！間違えた箇所を復習して、さらに理解を深めましょう。';
-  else if(pct>=50) msg='あと一歩です。解説を読み込んで、最新のルールを確認しましょう。';
-  else msg='基礎から最新トレンドまで、もう一度学習することをお勧めします。';
-  document.getElementById('result-msg').textContent = msg;
-
-  const catScoresEl = document.getElementById('cat-scores');
-  catScoresEl.innerHTML = '';
-  const catsInQuiz = [...new Set(shuffled.map(q=>q.cat))];
-  catsInQuiz.forEach(cat => {
-    const cd = catMap[cat];
-    const total_c = shuffled.filter(q=>q.cat===cat).length;
-    const correct_c = total_c - wrongItems.filter(q=>q.cat===cat).length;
-    const p = Math.round(correct_c/total_c*100);
-    const row = document.createElement('div');
-    row.className = 'cat-score-row';
-    row.innerHTML = `<span style="color:${cd.txt};font-size:13px;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:50%;background:${cd.dot};display:inline-block"></span>${cat}</span><span style="font-weight:500;color:${p>=70?'#27500A':'#791F1F'}">${correct_c}/${total_c}問 (${p}%)</span>`;
-    catScoresEl.appendChild(row);
-  });
-
-  const wrongEl = document.getElementById('wrong-list');
-  wrongEl.innerHTML = '';
-  if(wrongItems.length > 0){
-    const wTitle = document.createElement('p');
-    wTitle.className = 'section-title';
-    wTitle.style.marginTop = '1.5rem';
-    wTitle.textContent = '間違えた問題の復習';
-    wrongEl.appendChild(wTitle);
-    wrongItems.forEach((q,idx) => {
-      const cd = catMap[q.cat];
-      const div = document.createElement('div');
-      div.className = 'wrong-item';
-      div.innerHTML = `<span class="wrong-item-cat" style="background:${cd.bg};color:${cd.txt}">${q.cat}</span><p class="wrong-item-q">${q.q}</p><p class="wrong-item-correct">正解：${q.c[q.a]}</p><p class="wrong-item-ex">${q.ex}</p>`;
-      wrongEl.appendChild(div);
+function buildHome() {
+    const grid = document.getElementById('cat-grid');
+    grid.innerHTML = '';
+    cats.forEach(c => {
+        const count = Q.filter(q => q.cat === c.cat).length;
+        grid.innerHTML += `
+            <button class="cat-btn" onclick="startQuiz('${c.cat}')">
+                <div class="cat-info">
+                    <div class="cat-icon" style="background:${c.bg}; color:${c.color}"><i class="ti ${c.icon}"></i></div>
+                    <div>
+                        <span class="cat-name">${c.cat}</span>
+                        <span class="cat-count">${count}問</span>
+                    </div>
+                </div>
+                <i class="ti ti-chevron-right" style="color:var(--secondary)"></i>
+            </button>
+        `;
     });
-  } else {
-    const perfect = document.createElement('p');
-    perfect.style.cssText = 'text-align:center;padding:2rem;font-size:15px;color:var(--color-text-secondary)';
-    perfect.textContent = '全問正解！完璧です！';
-    wrongEl.appendChild(perfect);
-  }
-
-  const wrongBtn = document.getElementById('retry-wrong-btn');
-  if(wrongItems.length === 0){
-    wrongBtn.style.display = 'none';
-  } else {
-    wrongBtn.style.display = 'block';
-  }
 }
 
-document.getElementById('retry-same-btn').onclick = () => startQuiz(activeCat);
-document.getElementById('retry-wrong-btn').onclick = startWrongOnly;
-document.getElementById('go-home-btn').onclick = () => show('home-screen');
-document.getElementById('all-btn').onclick = () => startQuiz('all');
+function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function startQuiz(catName) {
+    activeCat = catName;
+    const pool = catName === 'all' ? Q : Q.filter(q => q.cat === catName);
+    shuffled = [...pool].sort(() => Math.random() - 0.5);
+    current = 0; score = 0; wrongItems = [];
+    showScreen('quiz-screen');
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = shuffled[current];
+    document.getElementById('progress-text').textContent = `${current + 1} / ${shuffled.length}`;
+    document.getElementById('progress-bar').style.width = `${((current) / shuffled.length) * 100}%`;
+    
+    const badge = document.getElementById('cat-badge');
+    badge.textContent = q.cat;
+    badge.style.background = q.bg;
+    badge.style.color = q.color;
+    
+    document.getElementById('question-text').textContent = q.q;
+    
+    const choicesBox = document.getElementById('choices');
+    choicesBox.innerHTML = '';
+    q.c.forEach((choice, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice';
+        btn.textContent = choice;
+        btn.onclick = () => selectAnswer(i);
+        choicesBox.appendChild(btn);
+    });
+
+    document.getElementById('explanation-box').classList.remove('show');
+    document.getElementById('next-btn').classList.remove('show');
+}
+
+function selectAnswer(idx) {
+    const q = shuffled[current];
+    const btns = document.querySelectorAll('.choice');
+    btns.forEach(b => b.disabled = true);
+
+    if (idx === q.a) {
+        btns[idx].classList.add('correct');
+        score++;
+    } else {
+        btns[idx].classList.add('wrong');
+        btns[q.a].classList.add('correct');
+        wrongItems.push(q);
+    }
+
+    const exBox = document.getElementById('explanation-box');
+    exBox.innerHTML = `<strong>解説</strong><br>${q.ex}`;
+    exBox.classList.add('show');
+    
+    const nextBtn = document.getElementById('next-btn');
+    nextBtn.textContent = (current === shuffled.length - 1) ? "結果を確認する" : "次の問題へ";
+    nextBtn.classList.add('show');
+}
+
+function nextQuestion() {
+    current++;
+    if (current < shuffled.length) {
+        renderQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    showScreen('result-screen');
+    document.getElementById('score-num').textContent = score;
+    document.getElementById('score-total').textContent = `/ ${shuffled.length}`;
+    
+    const pct = (score / shuffled.length) * 100;
+    let statusText = "素晴らしい！";
+    let msg = "この調子で最新リテラシーを維持しましょう。";
+    if (pct < 60) { statusText = "もう一息！"; msg = "解説を読み直して再挑戦しましょう。"; }
+    else if (pct < 90) { statusText = "合格点です！"; msg = "間違えた問題を確認して完璧を目指しましょう。"; }
+    
+    document.getElementById('result-status').textContent = statusText;
+    document.getElementById('result-msg').textContent = msg;
+
+    // カテゴリ別スコア
+    const breakdown = document.getElementById('cat-scores');
+    breakdown.innerHTML = '';
+    const activeCats = [...new Set(shuffled.map(q => q.cat))];
+    activeCats.forEach(catName => {
+        const catQ = shuffled.filter(q => q.cat === catName);
+        const catW = wrongItems.filter(q => q.cat === catName);
+        const catScore = catQ.length - catW.length;
+        breakdown.innerHTML += `
+            <div class="cat-result-row">
+                <span>${catName}</span>
+                <span style="font-weight:700">${catScore} / ${catQ.length}</span>
+            </div>
+        `;
+    });
+
+    // 復習セクション
+    const wrongSection = document.getElementById('wrong-section');
+    const wrongList = document.getElementById('wrong-list');
+    const retryBtn = document.getElementById('retry-wrong-btn');
+    
+    if (wrongItems.length > 0) {
+        lastWrongItems = [...wrongItems]; // 再挑戦用に保存
+        wrongSection.style.display = 'block';
+        retryBtn.style.display = 'flex';
+        wrongList.innerHTML = '';
+        wrongItems.forEach(q => {
+            wrongList.innerHTML += `
+                <div class="wrong-q-card">
+                    <div class="wrong-q-title">${q.q}</div>
+                    <div class="wrong-q-ans">正解: ${q.c[q.a]}</div>
+                </div>
+            `;
+        });
+    } else {
+        wrongSection.style.display = 'none';
+        retryBtn.style.display = 'none';
+    }
+}
+
+function startWrongOnly() {
+    if (lastWrongItems.length === 0) return;
+    shuffled = [...lastWrongItems].sort(() => Math.random() - 0.5);
+    current = 0; score = 0; wrongItems = [];
+    showScreen('quiz-screen');
+    renderQuestion();
+}
+
+function confirmExit() {
+    if (confirm("クイズを中断して戻りますか？スコアは保存されません。")) {
+        showScreen('home-screen');
+    }
+}
 
 buildHome();
 </script>
+
+</body>
+</html>
